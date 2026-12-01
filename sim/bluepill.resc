@@ -4,6 +4,17 @@ machine LoadPlatformDescription @platforms/cpus/stm32f103.repl
 
 sysbus LoadELF $ORIGIN/../build/firmware.elf
 
+machine LoadPlatformDescriptionFromString
+"""
+led: Miscellaneous.LED @ gpioPortC 13
+    invert: true
+
+gpioPortC:
+    13 -> led@0
+"""
+
+logLevel -1 sysbus.gpioPortC.led
+
 machine StartGdbServer 3333 
 
 start 

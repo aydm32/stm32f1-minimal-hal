@@ -4,6 +4,11 @@
 #define RCC_LOCK_TIMEOUT 100000UL
 
 rcc_status_t rcc_init(void) {
+
+#ifdef SIM 
+    return RCC_OK;
+#endif /* ifdef SIM  */
+
     uint32_t timeout;
 
     SET_BIT(RCC->CR, BIT(16)); // HSEON

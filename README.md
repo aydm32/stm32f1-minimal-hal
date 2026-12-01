@@ -53,6 +53,8 @@ and full control over the resources.
 make        # compile
 make flash  # flash to board via ST-Link
 make clean  # clean build artifacts
+make sim    # simulation with renode 
+make debug  # custom make file debug
 ```
 
 ---
@@ -61,7 +63,6 @@ make clean  # clean build artifacts
 
 - **MCU:** STM32F103C8T6 (Blue Pill, 72MHz Cortex-M3)
 - **Programmer:** ST-Link V2
-- **Testing**: Arduino Nano
 - Simulation: Renode
 
 ---
