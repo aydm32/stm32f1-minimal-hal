@@ -4,7 +4,7 @@
 written in C. This approach guarantee the deep understanding of your MCU,
 and full control over the resources.
   This library uses Make and arm-none-eabi-gcc for building the firmware.
-  For testing I used the actual board and later, I start using very interesting Hardware emulator called [Renode](https://antmicro.com/platforms/renode/), to use Renode (after install it) you can use this command `renode sim/bluepill.resc` in the project root.
+  For testing I used the actual board and later, I start using very interesting Hardware emulator called [Renode](https://antmicro.com/platforms/renode/), to use Renode (after install it) you can use this command `make sim` in the project root, and for custom simulation you can use python script see [pyrenode3](https://github.com/antmicro/pyrenode3).
 
 ---
 
