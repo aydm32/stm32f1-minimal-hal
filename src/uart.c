@@ -3,6 +3,12 @@
 #include "rcc.h"
 #include "gpio.h"
 
+// USART1 peripheral clock depends on the build target 
+#if defined(SIM)
+  #define UART1_PCLK_HZ   8000000UL    // default USART clock (HSI) 
+#else
+  #define UART1_PCLK_HZ   72000000UL   //  Blue Pill board 72 MHz with PLL 
+#endif
 
 void uart1_init_hz(uint32_t baud, uint32_t apb2_clock_hz)
 {
@@ -23,8 +29,7 @@ SET_BIT(USART1->CR1,USART_CR1_TE | USART_CR1_RE | USART_CR1_UE);
 
 void uart1_init(uint32_t baud)
 {
-  // Default path — assumes rcc_init() succeeded and APB2 is running at 72MHz.
-  uart1_init_hz(baud, 72000000UL);
+  uart1_init_hz(baud, UART1_PCLK_HZ);
 }
 
 void uart1_send_byte(uint8_t c) {

@@ -39,4 +39,7 @@ sim: clean all
 debug: 
 	@echo $(OBJS)
 
-.PHONY: all flash build clean debug sim
+compdb:
+	bear -- $(MAKE) -B all
+
+.PHONY: all flash build clean debug sim compdb

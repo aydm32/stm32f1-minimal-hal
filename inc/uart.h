@@ -4,6 +4,7 @@
 #include "utils.h"
 #include <stdint.h>
 
+// Registers definition
 typedef struct {
   volatile uint32_t SR;   //  Status register
   volatile uint32_t DR;   // Data register
@@ -22,9 +23,11 @@ typedef struct {
 #define USART_SR_TXE BIT(7)  // Transmit data register empty
 
 //============= Control Register (CR1) ===============
-#define USART_CR1_UE BIT(13) // USART enable
-#define USART_CR1_TE BIT(3)  // Transmitter enable
-#define USART_CR1_RE BIT(2)  // Receiver enable
+#define USART_CR1_UE BIT(13)   // USART enable
+#define USART_CR1_TE BIT(3)    // Transmitter enable
+#define USART_CR1_RE BIT(2)    // Receiver enable
+#define USART_CR1_M BIT(12)    // Word length
+#define USART_CR1_TXEIE BIT(7) // TXE interrupt enable
 
 void uart1_init(uint32_t baud);
 void uart1_init_hz(uint32_t baud, uint32_t apb2_clock_hz);
