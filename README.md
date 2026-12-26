@@ -15,12 +15,12 @@ and full control over the resources.
 | -------- | ------ | -------- |
 | GPIO | `src/gpio.c` | Complete |
 | RCC | `src/rcc.c` | Complete |
-| SPI | `src/spi.c` | Complete |
 | UART | `src/uart.c` | Complete |
 | I2C | `src/i2c.c` | In progress |
-| PWM | — | Planned |
-| Interrupts | — | Planned |
-| DMA | — | Planned |
+| PWM | - | Planned |
+| Interrupts | - | Planned |
+| DMA | - | Planned |
+| SPI | - | Planned |
 
 ---
 
@@ -54,8 +54,9 @@ and full control over the resources.
 make        # compile
 make flash  # flash to board via ST-Link
 make clean  # clean build artifacts
-make sim    # simulation with renode 
+make sim    # simulation using Renode 
 make debug  # custom make file debug
+make compdb # generate compile_commands.json 
 ```
 
 ---

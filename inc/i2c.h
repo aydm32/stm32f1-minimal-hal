@@ -19,6 +19,4 @@ typedef struct {
 #define I2C1 (*I2Cx_t)0x40005400
 #define I2C_CR1_PE BIT(0)
 
-#define I2C_CR1_PE BIT(0)
-
 #endif // I2C_H
