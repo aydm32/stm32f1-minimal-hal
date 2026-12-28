@@ -1,14 +1,16 @@
-TARGET  = firmware
-CC      = arm-none-eabi-gcc
-OBJCOPY = arm-none-eabi-objcopy
-SIZE    = arm-none-eabi-size
+TARGET  := firmware
+CC      := arm-none-eabi-gcc
+OBJCOPY := arm-none-eabi-objcopy
+SIZE    := arm-none-eabi-size
 
-CFLAGS  = -mcpu=cortex-m3 -mthumb -O1 -Wall -Wextra -Iinc -nostdlib
-LDFLAGS = -mcpu=cortex-m3 -mthumb -nostdlib -nostartfiles \
+CFLAGS  := -mcpu=cortex-m3 -mthumb -O2 -Wall -Wextra -Iinc \
+					 -nostdlib -fno-builtin -MMD -MP
+LDFLAGS := -mcpu=cortex-m3 -mthumb -nostdlib -nostartfiles \
           -T linker/stm32f103c8.ld
 
-SRCS = $(wildcard src/*.c)
-OBJS = $(patsubst src/%.c, build/%.o, $(SRCS))
+SRCS := $(wildcard src/*.c)
+OBJS := $(patsubst src/%.c, build/%.o, $(SRCS))
+DEPS := $(OBJS:.o=.d)
 
 all: build/$(TARGET).elf build/$(TARGET).bin
 	$(SIZE) build/$(TARGET).elf
@@ -42,4 +44,7 @@ debug:
 compdb:
 	@bear -- $(MAKE) -B all
 
+-include $(DEPS)
+
 .PHONY: all flash build clean debug sim compdb
+

@@ -7,10 +7,8 @@ extern uint32_t _sbss,  _ebss;
 int  main(void);
 void Reset_Handler(void);
 
-/* Any unhandled exception lands here and spins so a debugger can catch it */
 void Default_Handler(void) { while (1); }
 
-/* Weak aliases — define a real handler with the same name to override */
 void NMI_Handler(void)        __attribute__((weak, alias("Default_Handler")));
 void HardFault_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void MemManage_Handler(void)  __attribute__((weak, alias("Default_Handler")));
@@ -21,7 +19,6 @@ void DebugMon_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 void PendSV_Handler(void)     __attribute__((weak, alias("Default_Handler")));
 void SysTick_Handler(void)    __attribute__((weak, alias("Default_Handler")));
 
-/* STM32F103 peripheral IRQ handlers (weak — override as needed) */
 void WWDG_IRQHandler(void)          __attribute__((weak, alias("Default_Handler")));
 void PVD_IRQHandler(void)           __attribute__((weak, alias("Default_Handler")));
 void TAMPER_IRQHandler(void)        __attribute__((weak, alias("Default_Handler")));
@@ -68,7 +65,6 @@ void USBWakeUp_IRQHandler(void)     __attribute__((weak, alias("Default_Handler"
 
 __attribute__((section(".isr_vector")))
 void (*const vectors[])(void) = {
-    /* ── Cortex-M3 system exceptions ───────────────────────────── */
     (void (*)(void))&_estack,  /* 0x00: initial stack pointer       */
     Reset_Handler,             /* 0x04: reset                       */
     NMI_Handler,               /* 0x08: NMI                         */
@@ -83,7 +79,6 @@ void (*const vectors[])(void) = {
     PendSV_Handler,            /* 0x38: PendSV                      */
     SysTick_Handler,           /* 0x3C: SysTick                     */
 
-    /* ── STM32F103 peripheral IRQs (position 0-42) ──────────────── */
     WWDG_IRQHandler,           /*  0 */
     PVD_IRQHandler,            /*  1 */
     TAMPER_IRQHandler,         /*  2 */
@@ -130,18 +125,17 @@ void (*const vectors[])(void) = {
 };
 
 void Reset_Handler(void) {
-    /* Copy .data section from flash to SRAM */
+    // Copy .data section from flash to SRAM 
     uint32_t *src = &_sidata, *dst = &_sdata;
     while (dst < &_edata)
         *dst++ = *src++;
 
-    /* Zero-initialise .bss section */
+    // Zero-initialise .bss section 
     dst = &_sbss;
     while (dst < &_ebss)
         *dst++ = 0;
 
     main();
 
-    /* Should never reach here */
     while (1);
 }

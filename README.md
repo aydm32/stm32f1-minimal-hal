@@ -16,9 +16,9 @@ and full control over the resources.
 | GPIO | `src/gpio.c` | Complete |
 | RCC | `src/rcc.c` | Complete |
 | UART | `src/uart.c` | Complete |
+| NVIC | `inc/nvic.h` | Complete |
 | I2C | `src/i2c.c` | In progress |
 | PWM | - | Planned |
-| Interrupts | - | Planned |
 | DMA | - | Planned |
 | SPI | - | Planned |
 
@@ -71,16 +71,15 @@ make compdb # generate compile_commands.json
 
 ## Checklist
 
-- [x] GPIO driver (input, output, alternate function)
-- [x] RCC clock configuration
 - [x] Custom startup file and vector table
 - [x] Custom linker script
-- [x] SPI driver
-- [x] UART driver
-- [ ] Timer / PWM driver
-- [ ] I2C driver
+- [x] GPIO
+- [x] RCC clock configuration
+- [x] UART
+- [x] NVIC
+- [ ] Timer / PWM
+- [ ] I2C
 - [ ] DMA
-- [ ] Interrupts
 
 ---
 

@@ -1,5 +1,6 @@
 #ifndef I2C_H
 #define I2C_H
+
 #include "utils.h"
 #include <stdint.h>
 
@@ -15,8 +16,9 @@ typedef struct {
   volatile uint32_t TRISE;
 } I2Cx_t;
 
-#define I2C2 (*I2Cx_t)0x40005800
-#define I2C1 (*I2Cx_t)0x40005400
+#define I2C2 ((I2Cx_t*)0x40005800UL)
+#define I2C1 ()(I2Cx_t*)0x40005400UL)
+
 #define I2C_CR1_PE BIT(0)
 
 #endif // I2C_H

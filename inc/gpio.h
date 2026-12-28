@@ -2,7 +2,6 @@
 #define GPIO_H
 #include <stdint.h>
 
-// Registers definition
 typedef struct {
   volatile uint32_t CRL;
   volatile uint32_t CRH;

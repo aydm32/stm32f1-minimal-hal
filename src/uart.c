@@ -46,7 +46,7 @@ void uart1_send_string(const char *s) {
     while (*s) uart1_send_byte((uint8_t)*s++);
  }
 
-static char nibble_to_hex(uint8_t n) {
+static inline char nibble_to_hex(uint8_t n) {
     return (n < 10) ? ('0' + n) : ('A' + (n - 10));
 }
  
