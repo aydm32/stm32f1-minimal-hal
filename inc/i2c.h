@@ -17,8 +17,18 @@ typedef struct {
 } I2Cx_t;
 
 #define I2C2 ((I2Cx_t*)0x40005800UL)
-#define I2C1 ()(I2Cx_t*)0x40005400UL)
+#define I2C1 ((I2Cx_t*)0x40005400UL)
 
 #define I2C_CR1_PE BIT(0)
+#define I2C_CR1_START BIT(9)
+#define I2C_CR1_STOP  BIT(8)
+
+
+void i2c1_init(void);
+void i2c1_deinit(void);
+
+void i2c1_write_reg(uint8_t dev, uint8_t reg, const uint8_t* data, uint16_t len);
+void i2c1_read_reg(uint8_t dev, uint8_t reg, uint8_t* data, uint16_t len);
+
 
 #endif // I2C_H
