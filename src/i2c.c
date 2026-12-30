@@ -32,4 +32,118 @@ void i2c1_init(void)
   SET_BIT(I2C1->CR1, I2C_CR1_PE);
 }
 
+void i2c1_write_reg(uint8_t dev, uint8_t reg, const uint8_t *data, uint16_t len)
+{
+  // 1. Generate the start condition
+  SET_BIT(I2C1->CR1, I2C_CR1_START);
+
+  // 2. Send the slave address
+  while(!(I2C1->SR1 & I2C_SR1_SB));
+  I2C1->DR = dev << 1;  // LSB reset
+
+  // 3. Send the register address
+  while(!(I2C1->SR1 & I2C_SR1_ADDR))
+  {
+    if(I2C1->SR1 & I2C_SR1_AF)
+    {
+    CLEAR_BIT(I2C1->SR1, I2C_SR1_AF);
+    SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+      return;
+    }
+  }
+   
+  (void)I2C1->SR1;
+  (void)I2C1->SR2;
+  I2C1->DR = reg;
+  
+  // 4. Send the data bytes
+for(uint16_t i = 0; i < len; i++)
+  {
+    while(!(I2C1->SR1 & I2C_SR1_TXE));
+    I2C1->DR = data[i];
+  }
+  
+  // 5. Generate the stop condition
+  while(!(I2C1->SR1 & I2C_SR1_BTF));
+  SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+}
+
+void i2c1_read_reg(uint8_t dev, uint8_t reg, uint8_t *data, uint16_t len)
+{
+
+if(len == 0) return;
+
+ // 1. Start condition 
+ SET_BIT(I2C1->CR1, I2C_CR1_START);
+
+
+ // 2. Send slave address 
+  while(!(I2C1->SR1 & I2C_SR1_SB));
+  I2C1->DR = (uint8_t)(dev << 1);
+
+ // 3. Send the register address 
+  while(!(I2C1->SR1 & I2C_SR1_ADDR))
+  {
+    if(I2C1->SR1 & I2C_SR1_AF)
+    {
+    CLEAR_BIT(I2C1->SR1, I2C_SR1_AF);
+    SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+      return;
+    }
+  }
+ 
+ (void)I2C1->SR1;
+ (void)I2C1->SR2;
+ I2C1->DR = reg;
+
+ while (!(I2C1->SR1 & I2C_SR1_TXE)) ;
+ while (!(I2C1->SR1 & I2C_SR1_BTF)) ;
+
+ // 4. Repeated START
+ SET_BIT(I2C1->CR1, I2C_CR1_START);
+ while (!(I2C1->SR1 & I2C_SR1_SB)) ;
+ I2C1->DR = (uint8_t)((dev << 1) | 1U); 
+
+ while (!(I2C1->SR1 & I2C_SR1_ADDR))
+  {
+    if (I2C1->SR1 & I2C_SR1_AF) {
+        CLEAR_BIT(I2C1->SR1, I2C_SR1_AF);
+        SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+        return;
+    }
+  };
+
+ (void)I2C1->SR1;
+ (void)I2C1->SR2;
+
+// 5. Enable ACK for the burst
+  SET_BIT(I2C1->CR1, I2C_CR1_ACK);
+
+  for (uint16_t i = 0; i < len; i++) {
+
+    if (i == len - 1) {
+      CLEAR_BIT(I2C1->CR1, I2C_CR1_ACK);
+      SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+    }
+
+    while(!(I2C1->SR1 & I2C_SR1_RXNE));
+    data[i] = (uint8_t)I2C1->DR;
+}
+
+}
+
+void i2c1_deinit(void)
+{
+   // 1. STOP condition  
+    SET_BIT(I2C1->CR1, I2C_CR1_STOP);
+    for (volatile uint32_t i = 0; i < 100; i++) ;
+
+    // 2. Disable the peripheral 
+    CLEAR_BIT(I2C1->CR1, I2C_CR1_PE);
+
+    // 3. Software reset 
+    SET_BIT(I2C1->CR1, I2C_CR1_SWRST);
+    CLEAR_BIT(I2C1->CR1, I2C_CR1_SWRST);
+}
+
 

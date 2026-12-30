@@ -17,7 +17,8 @@ and full control over the resources.
 | RCC | `src/rcc.c` | Complete |
 | UART | `src/uart.c` | Complete |
 | NVIC | `inc/nvic.h` | Complete |
-| I2C | `src/i2c.c` | In progress |
+| I2C | `src/i2c.c` | Complete |
+| TIM | - | Planned |
 | PWM | - | Planned |
 | DMA | - | Planned |
 | SPI | - | Planned |
@@ -77,9 +78,14 @@ make compdb # generate compile_commands.json
 - [x] RCC clock configuration
 - [x] UART
 - [x] NVIC
-- [ ] Timer / PWM
-- [ ] I2C
+- [x] I2C
+- [ ] Timer
+- [ ] PWM
 - [ ] DMA
+- [ ] SPI
+- [ ] USB
+- [ ] ADC
+- [ ] DAC
 
 ---
 

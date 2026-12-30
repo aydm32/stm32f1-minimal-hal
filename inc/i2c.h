@@ -22,7 +22,14 @@ typedef struct {
 #define I2C_CR1_PE BIT(0)
 #define I2C_CR1_START BIT(9)
 #define I2C_CR1_STOP  BIT(8)
-
+#define I2C_SR1_SB BIT(0)
+#define I2C_SR1_ADDR BIT(1)
+#define I2C_SR1_TXE BIT(7)
+#define I2C_SR1_BTF BIT(2)
+#define I2C_SR1_AF BIT(10)
+#define I2C_SR1_RXNE BIT(6)
+#define I2C_CR1_ACK BIT(10)
+#define I2C_CR1_SWRST  BIT(15)
 
 void i2c1_init(void);
 void i2c1_deinit(void);
