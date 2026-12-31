@@ -33,6 +33,7 @@ and full control over the resources.
 ├── linker/       # linker script 
 ├── sim/          # Renode simulation 
 ├── docs/         # Documentations of stm32f103c8
+├── tests/        # Unit tests
 └── build/        # Compiled output 
 
 ```
@@ -57,7 +58,8 @@ make flash  # flash to board via ST-Link
 make clean  # clean build artifacts
 make sim    # simulation using Renode 
 make debug  # custom make file debug
-make compdb # generate compile_commands.json 
+make compdb # generate compile_commands.json
+make -C tests # Run unit tests 
 ```
 
 ---
