@@ -7,7 +7,13 @@
 // PB6 ->  I2C1_SCL  , PB7 -> I2C1_SDA
 // PB10 ->  I2C2_SCL  , PB11 -> I2C2_SDA
 
-#define I2C1_PCLK_HZ   36000000UL // APB1 clock (72 MHz AHB / 2, from rcc_init)
+
+#if defined(SIM)
+  #define I2C1_PCLK_HZ   8000000UL   // no APB1 prescaler in simulation
+#else
+  #define I2C1_PCLK_HZ   36000000UL   // 72 MHz AHB / 2, set by rcc_init
+#endif
+
 #define I2C_TARGET_HZ  100000UL // 100 KHz for I2C standard mode
 
 void i2c1_init(void)

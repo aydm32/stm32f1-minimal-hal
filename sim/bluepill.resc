@@ -18,6 +18,8 @@ sysbus LoadELF $ORIGIN/../build/firmware.elf
 
 showAnalyzer sysbus.usart1
 
+sysbus LogPeripheralAccess i2c1 true
+
 machine StartGdbServer 3333 
 
 start 

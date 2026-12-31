@@ -8,6 +8,8 @@ CFLAGS  := -mcpu=cortex-m3 -mthumb -O2 -Wall -Wextra -Iinc \
 LDFLAGS := -mcpu=cortex-m3 -mthumb -nostdlib -nostartfiles \
           -T linker/stm32f103c8.ld
 
+CFLAGS += -Og -g
+
 SRCS := $(wildcard src/*.c)
 OBJS := $(patsubst src/%.c, build/%.o, $(SRCS))
 DEPS := $(OBJS:.o=.d)
